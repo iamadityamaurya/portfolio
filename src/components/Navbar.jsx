@@ -7,6 +7,7 @@ const navItems = [
   { label: 'work', to: '/experience' },
   { label: 'about', hash: 'about' },
   { label: 'projects', to: '/projects' },
+  { label: 'open source', href: 'https://pullroom.adityamaurya.dev/' },
   { label: 'contact', hash: 'contact' },
 ];
 
@@ -32,7 +33,7 @@ export const Navbar = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-3 sm:px-6 md:px-8 py-3 sm:py-4 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-2 sm:px-6 md:px-8 py-3 sm:py-4 transition-all duration-300 ${
         scrolled
           ? 'bg-[#0a0a0a]/85 backdrop-blur-md border-b border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.5)] py-2.5 sm:py-3.5'
           : 'bg-transparent py-3.5 sm:py-5'
@@ -49,7 +50,7 @@ export const Navbar = () => {
       </Link>
 
       <nav
-        className="flex items-center gap-0.5 sm:gap-1 md:gap-2 font-mono text-[11px] sm:text-xs md:text-sm"
+        className="flex flex-wrap items-center justify-end whitespace-nowrap sm:gap-1 md:gap-2 font-mono text-[10px] min-[360px]:text-[11px] sm:text-xs md:text-sm"
         onMouseLeave={() => setHoveredIndex(null)}
       >
         {navItems.map((item, idx) => {
@@ -57,7 +58,7 @@ export const Navbar = () => {
           const isHovered = hoveredIndex === idx;
 
           const content = (
-            <span className="relative z-10 px-2 sm:px-3 py-1 sm:py-1.5 block">
+            <span className="relative z-10 px-1 min-[390px]:px-2 sm:px-3 py-1 sm:py-1.5 block">
               {item.label}
               {isHovered && (
                 <motion.span
@@ -88,8 +89,10 @@ export const Navbar = () => {
           ) : (
             <a
               key={item.label}
-              href={`/#${item.hash}`}
-              onClick={(e) => goHash(e, item.hash)}
+              href={item.href ?? `/#${item.hash}`}
+              target={item.href ? '_blank' : undefined}
+              rel={item.href ? 'noopener noreferrer' : undefined}
+              onClick={item.hash ? (e) => goHash(e, item.hash) : undefined}
               onMouseEnter={() => {
                 setHoveredIndex(idx);
               }}
