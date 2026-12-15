@@ -1,3 +1,4 @@
+import PullroomEmbed from './components/PullroomEmbed';
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import HomePage from './pages/01';
@@ -127,7 +128,7 @@ function App() {
   return (
     <Router>
       <SeoMeta />
-      <ScrollToTop />
+      <ScrollToTop ready={ready} />
       <RouteCurtain />
       {!ready && <Preloader onDone={() => setReady(true)} />}
       <Navbar />
@@ -140,6 +141,7 @@ function App() {
             <HomePage ready={ready} />
             <AboutPage />
             <ProjectsPage />
+            <PullroomEmbed />
             <SkillsPage />
             <ContactPage />
           </main>
